@@ -10,7 +10,7 @@ Trabalho prático de Processamento e Análise de Imagens - Comparação de algor
 - [Instalação](#-instalação)
 - [Como Executar](#-como-executar)
 - [Questão 1: Comparação de Algoritmos](#-questão-1-comparação-de-algoritmos-de-segmentação)
-- [Questão 2: [A SER IMPLEMENTADO]](#-questão-2-a-ser-implementado)
+- [Questão 2: Representação Geométrica](#-questão-2-representação-e-descrição-geométrica-de-regiões)
 - [Resultados](#-resultados)
 - [Licença](#-licença)
 
@@ -273,9 +273,66 @@ Após executar o notebook, os seguintes arquivos são gerados em `images/results
 
 ---
 
-## 📝 Questão 2: [A SER IMPLEMENTADO]
+## 📝 Questão 2: Representação e Descrição Geométrica de Regiões
 
-> **Nota:** Esta seção será preenchida com a implementação da Questão 2 do trabalho.
+### Descrição da Tarefa
+
+Utilizando uma das imagens segmentadas na Questão 1, aplicamos **cinco técnicas clássicas de representação de formas** para compreender como diferentes representações estruturais descrevem a geometria do objeto.
+
+### Representações Implementadas
+
+#### 1️⃣ **Código da Cadeia (Freeman Chain Code)**
+
+**Princípio:** Representa o contorno como uma sequência de direções (0-7) codificando o movimento pixel a pixel.
+
+**Vantagens:** ✅ Compacto ✅ Invariante à translação ✅ Útil para matching
+
+**Aplicações:** Reconhecimento de caracteres, compressão de contornos
+
+#### 2️⃣ **Aproximação Poligonal (Douglas-Peucker)**
+
+**Princípio:** Simplifica contorno substituindo segmentos por linhas retas, mantendo apenas vértices significativos.
+
+**Vantagens:** ✅ Reduz pontos drasticamente ✅ Preserva características principais
+
+**Aplicações:** Reconhecimento de formas geométricas, simplificação de mapas
+
+#### 3️⃣ **Fecho Convexo (Convex Hull)**
+
+**Princípio:** Menor polígono convexo que contém todos os pontos. Calcula defeitos de convexidade.
+
+**Vantagens:** ✅ Robusto a ruído ✅ Identifica concavidades
+
+**Aplicações:** Detecção de gestos, inspeção de qualidade, análise de células
+
+#### 4️⃣ **Esqueleto (Morphological Skeleton)**
+
+**Princípio:** Reduz forma a linhas centrais (1 pixel) preservando topologia.
+
+**Vantagens:** ✅ Compacto ✅ Preserva topologia ✅ Revela estrutura interna
+
+**Aplicações:** Reconhecimento de caracteres, análise vascular, impressões digitais
+
+#### 5️⃣ **Assinatura de Forma (Shape Signature)**
+
+**Princípio:** Função 1D representando distância do centroide ao contorno, normalizada para invariância à escala.
+
+**Vantagens:** ✅ Reduz 2D a 1D ✅ Facilita comparação ✅ Eficiente
+
+**Aplicações:** Matching de formas, recuperação de imagens, classificação
+
+### Resultados Gerados
+
+Para cada representação (5 técnicas × cada imagem):
+- `q2_chain_code_[imagem]_[timestamp].png` - 3 painéis: contorno, histograma, mapa de direções
+- `q2_polygon_[imagem]_[timestamp].png` - Comparação com múltiplos epsilons
+- `q2_convex_hull_[imagem]_[timestamp].png` - Hull e defeitos de convexidade
+- `q2_skeleton_[imagem]_[timestamp].png` - Original, binária, esqueleto
+- `q2_signature_[imagem]_[timestamp].png` - Assinatura cartesiana e polar
+
+**Notebook:** `segmentation-comparison-and-descriptors.ipynb`
+
+---
 
 
 ### Visualizações Geradas
